@@ -275,7 +275,7 @@ Please use the in-application **Feedback** button to submit suggestions, report 
 
 # 👨‍💻 Authors
 
-Developed with ❤️ by the TALTRIX Team.
+Developed by Komal and Revanth the Taltrix team.
 
 ---
 
