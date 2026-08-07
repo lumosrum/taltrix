@@ -1,12 +1,12 @@
 import { o as __toESM } from "../_runtime.mjs";
-import { a as blip, c as setMuted, i as __exportAll, l as useSettings, o as restoreMuted, r as TaltrixButton, u as cn } from "./router-ChzNYsRU.mjs";
+import { d as setMuted, f as useSettings, i as __exportAll, l as blip, o as useAuth, p as cn, r as TaltrixButton, u as restoreMuted } from "./router-B_pj-fbL.mjs";
 import { u as require_react } from "../_libs/@floating-ui/react-dom+[...].mjs";
 import { o as require_jsx_runtime } from "../_libs/@radix-ui/react-collection+[...].mjs";
-import { v as Link } from "../_libs/@tanstack/react-router+[...].mjs";
 import { i as useMotionValueEvent, n as useTransform, o as AnimatePresence, r as useScroll } from "../_libs/framer-motion.mjs";
 import { t as motion } from "../_libs/motion.mjs";
-import { C as Palette, E as Moon, O as MessageSquare, U as EyeOff, Y as CircleQuestionMark, d as Sun, g as Settings2, i as Volume2, k as Menu, n as X, nt as Boxes, ot as ArrowRight, p as Sparkles, r as VolumeX, u as Terminal } from "../_libs/lucide-react.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-DTMLChXq.js
+import { $ as LayoutDashboard, E as Settings2, Pt as Boxes, R as Palette, U as MessageSquare, V as Moon, Vt as ArrowRight, W as Menu, Y as LogIn, _ as Sun, b as Sparkles, g as Terminal, i as Volume2, mt as EyeOff, n as X, r as VolumeX, xt as CircleQuestionMark } from "../_libs/lucide-react.mjs";
+import { v as Link } from "../_libs/@tanstack/react-router+[...].mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-Chrz22sM.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 function Section({ id, children, className, label }) {
@@ -81,6 +81,7 @@ function Navbar() {
 	const [scrolled, setScrolled] = (0, import_react.useState)(false);
 	const [muted, setMutedState] = (0, import_react.useState)(true);
 	const [mobileMenuOpen, setMobileMenuOpen] = (0, import_react.useState)(false);
+	const { user, isAuthenticated, role } = useAuth();
 	const { settings, toggleDarkLight, setSettingsModalOpen, openSettingsTab, setShortcutsModalOpen } = useSettings();
 	(0, import_react.useEffect)(() => setMutedState(restoreMuted()), []);
 	useMotionValueEvent(scrollY, "change", (y) => {
@@ -122,22 +123,22 @@ function Navbar() {
 		},
 		className: "fixed inset-x-0 top-0 z-[120]",
 		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("nav", {
-			className: `mx-auto flex h-14 items-center justify-between gap-4 px-5 transition-all duration-300 ease-out ${scrolled ? "mt-3 max-w-[960px] rounded-full border border-border/70 bg-surface/75 backdrop-blur-2xl shadow-xl shadow-black/25 sm:px-6" : "mt-0 max-w-[1240px] border border-transparent bg-transparent backdrop-blur-none sm:px-8"}`,
+			className: `mx-auto flex h-14 items-center justify-between gap-2 transition-all duration-300 ease-out px-4 sm:px-6 ${scrolled ? "mt-3 max-w-[1180px] rounded-full border border-border/70 bg-surface/75 backdrop-blur-2xl shadow-xl shadow-black/25" : "mt-0 max-w-[1280px] border border-transparent bg-transparent backdrop-blur-none"}`,
 			"aria-label": "Primary",
 			children: [
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("a", {
 					href: "#top",
 					onClick: jump("#top"),
-					className: "flex items-center gap-2.5",
+					className: "flex items-center gap-2.5 shrink-0",
 					"data-cursor": "button",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "grid h-8 w-8 place-items-center rounded-lg [background-image:var(--gradient-primary)]",
+						className: "grid h-8 w-8 place-items-center rounded-lg [background-image:var(--gradient-primary)] shrink-0",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Terminal, {
 							className: "h-4 w-4 text-primary-foreground",
 							"aria-hidden": true
 						})
 					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-						className: "font-display text-sm font-semibold tracking-[0.34em]",
+						className: "font-display text-sm font-semibold tracking-[0.34em] shrink-0",
 						children: "TALTRIX"
 					})]
 				}),
@@ -159,28 +160,24 @@ function Navbar() {
 							onMouseEnter: () => blip("hover"),
 							"data-cursor": "button",
 							"aria-label": "Submit Feedback (opens in a new tab)",
-							className: "group relative inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-[13px] font-medium text-muted-foreground transition-all duration-200 hover:-translate-y-0.5 hover:bg-surface-h/60 hover:text-foreground active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
-							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MessageSquare, {
-									className: "h-3.5 w-3.5 text-muted-foreground/80 transition-colors group-hover:text-cyan-400",
-									"aria-hidden": true
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Feedback" }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "absolute bottom-1 left-3.5 right-3.5 h-[2px] scale-x-0 rounded-full bg-cyan-400/70 transition-transform duration-200 ease-out group-hover:scale-x-100" })
-							]
+							className: "group relative inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-[13px] font-medium text-muted-foreground transition-all duration-200 hover:bg-surface-h/60 hover:text-foreground",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MessageSquare, {
+								className: "h-3.5 w-3.5 text-muted-foreground/80 transition-colors group-hover:text-cyan-400",
+								"aria-hidden": true
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Feedback" })]
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
 							onClick: () => setSettingsModalOpen(true),
 							onMouseEnter: () => blip("hover"),
 							"data-cursor": "button",
-							className: "rounded-lg px-3.5 py-2 text-[13px] text-muted-foreground transition-colors hover:text-foreground hover:bg-surface-h/50",
+							className: "rounded-lg px-3 py-2 text-[13px] text-muted-foreground transition-colors hover:text-foreground hover:bg-surface-h/50",
 							children: "Settings"
 						})
 					]
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-					className: "flex items-center gap-1.5",
+					className: "flex items-center gap-1 sm:gap-1.5 shrink-0",
 					children: [
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 							type: "button",
@@ -206,7 +203,7 @@ function Navbar() {
 							"data-cursor": "button",
 							"aria-label": "Appearance settings",
 							title: "Appearance Settings",
-							className: "grid h-9 w-9 place-items-center rounded-lg border border-border/70 text-muted-foreground transition-colors hover:text-cyan-400 hover:border-cyan-500/40",
+							className: "hidden sm:grid h-9 w-9 place-items-center rounded-lg border border-border/70 text-muted-foreground transition-colors hover:text-cyan-400 hover:border-cyan-500/40",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Palette, { className: "h-4 w-4" })
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -215,7 +212,7 @@ function Navbar() {
 							"data-cursor": "button",
 							"aria-label": "Global Settings",
 							title: "Global Settings",
-							className: "grid h-9 w-9 place-items-center rounded-lg border border-border/70 text-muted-foreground transition-colors hover:text-cyan-400 hover:border-cyan-500/40",
+							className: "hidden sm:grid h-9 w-9 place-items-center rounded-lg border border-border/70 text-muted-foreground transition-colors hover:text-cyan-400 hover:border-cyan-500/40",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Settings2, { className: "h-4 w-4" })
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -224,7 +221,7 @@ function Navbar() {
 							"data-cursor": "button",
 							"aria-label": "Keyboard Shortcuts",
 							title: "Keyboard Shortcuts (?)",
-							className: "grid h-9 w-9 place-items-center rounded-lg border border-border/70 text-muted-foreground transition-colors hover:text-cyan-400 hover:border-cyan-500/40 font-mono text-xs font-bold",
+							className: "hidden lg:grid h-9 w-9 place-items-center rounded-lg border border-border/70 text-muted-foreground transition-colors hover:text-cyan-400 hover:border-cyan-500/40 font-mono text-xs font-bold",
 							children: "?"
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -233,13 +230,32 @@ function Navbar() {
 							"data-cursor": "button",
 							"aria-pressed": !muted,
 							"aria-label": muted ? "Unmute interface sounds" : "Mute interface sounds",
-							className: "grid h-9 w-9 place-items-center rounded-lg border border-border/70 text-muted-foreground transition-colors hover:text-accent",
+							className: "hidden md:grid h-9 w-9 place-items-center rounded-lg border border-border/70 text-muted-foreground transition-colors hover:text-accent",
 							children: muted ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VolumeX, { className: "h-4 w-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "h-4 w-4" })
+						}),
+						isAuthenticated ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+							to: role === "admin" ? "/admin" : "/dashboard",
+							className: "shrink-0",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								className: "flex items-center gap-1.5 rounded-lg border border-cyan-500/40 bg-cyan-500/10 px-2.5 sm:px-3 py-1.5 font-sans text-xs font-semibold text-cyan-300 transition-colors hover:bg-cyan-500/20 whitespace-nowrap",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LayoutDashboard, { className: "h-3.5 w-3.5" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Dashboard" })]
+							})
+						}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
+							to: "/login",
+							className: "shrink-0",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								type: "button",
+								className: "flex items-center gap-1.5 rounded-lg border border-border/80 bg-surface/60 px-2.5 sm:px-3 py-1.5 font-sans text-xs font-medium text-foreground transition-colors hover:bg-surface-h whitespace-nowrap",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogIn, { className: "h-3.5 w-3.5 text-cyan-400" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Sign In" })]
+							})
 						}),
 						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Link, {
 							to: "/workspace",
+							className: "shrink-0",
 							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TaltrixButton, {
 								size: "sm",
+								className: "whitespace-nowrap",
 								children: "Open Playground"
 							})
 						})
@@ -896,11 +912,11 @@ function usePrefersReducedMotion() {
 	}, []);
 	return reduced;
 }
-var ExecutionSection = (0, import_react.lazy)(() => import("./ExecutionSection-DNKPlWW-.mjs").then((m) => ({ default: m.ExecutionSection })));
-var MemorySection = (0, import_react.lazy)(() => import("./MemorySection-BaT-s8kV.mjs").then((m) => ({ default: m.MemorySection })));
-var TimelineSection = (0, import_react.lazy)(() => import("./TimelineSection-CoEkl1NB.mjs").then((m) => ({ default: m.TimelineSection })));
-var FeaturesSection = (0, import_react.lazy)(() => import("./FeaturesSection-CEhv2zoa.mjs").then((m) => ({ default: m.FeaturesSection })));
-var LaunchSection = (0, import_react.lazy)(() => import("./LaunchSection-Can-Z_M4.mjs").then((m) => ({ default: m.LaunchSection })));
+var ExecutionSection = (0, import_react.lazy)(() => import("./ExecutionSection-jr8vGBU8.mjs").then((m) => ({ default: m.ExecutionSection })));
+var MemorySection = (0, import_react.lazy)(() => import("./MemorySection-DJTpObzc.mjs").then((m) => ({ default: m.MemorySection })));
+var TimelineSection = (0, import_react.lazy)(() => import("./TimelineSection-BIePan2N.mjs").then((m) => ({ default: m.TimelineSection })));
+var FeaturesSection = (0, import_react.lazy)(() => import("./FeaturesSection-D2mGI8D4.mjs").then((m) => ({ default: m.FeaturesSection })));
+var LaunchSection = (0, import_react.lazy)(() => import("./LaunchSection-BevNXEua.mjs").then((m) => ({ default: m.LaunchSection })));
 function SectionFallback() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 		className: "mx-auto h-[420px] w-full max-w-[1240px] px-5 sm:px-8",

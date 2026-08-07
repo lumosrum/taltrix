@@ -3,12 +3,13 @@ import { n as clsx, t as cva } from "../_libs/class-variance-authority+clsx.mjs"
 import { t as twMerge } from "../_libs/tailwind-merge.mjs";
 import { u as require_react } from "../_libs/@floating-ui/react-dom+[...].mjs";
 import { o as require_jsx_runtime } from "../_libs/@radix-ui/react-collection+[...].mjs";
-import { _ as createRootRouteWithContext, b as useRouter, d as useLocation, g as createFileRoute, h as lazyRouteComponent, l as Scripts, m as Outlet, p as createRouter$1, u as HeadContent, v as Link, y as useNavigate } from "../_libs/@tanstack/react-router+[...].mjs";
 import { o as AnimatePresence } from "../_libs/framer-motion.mjs";
 import { t as motion } from "../_libs/motion.mjs";
-import { $ as Check, C as Palette, H as Eye, T as MousePointer, W as Download, Y as CircleQuestionMark, _ as Search, g as Settings2, it as Bookmark, n as X, o as Upload, p as Sparkles, q as CodeXml, s as TriangleAlert, ut as Accessibility, v as RotateCcw, y as Play } from "../_libs/lucide-react.mjs";
+import { $ as LayoutDashboard, B as MousePointer, C as ShieldCheck, E as Settings2, It as Bookmark, J as LogOut, Kt as Accessibility, O as Search, Ot as Check, P as Play, R as Palette, Y as LogIn, b as Sparkles, d as TriangleAlert, gt as Download, j as RotateCcw, n as X, pt as Eye, u as Upload, xt as CircleQuestionMark, yt as CodeXml } from "../_libs/lucide-react.mjs";
+import { _ as createRootRouteWithContext, b as useRouter, d as useLocation, g as createFileRoute, h as lazyRouteComponent, l as Scripts, m as Outlet, p as createRouter$1, u as HeadContent, v as Link, y as useNavigate } from "../_libs/@tanstack/react-router+[...].mjs";
 import { t as QueryClient } from "../_libs/tanstack__query-core.mjs";
 import { t as QueryClientProvider } from "../_libs/tanstack__react-query.mjs";
+import { n as toast, t as Toaster } from "../_libs/sonner.mjs";
 import { a as DialogOverlay, i as DialogDescription, n as DialogClose, o as DialogPortal, r as DialogContent, s as DialogTitle, t as Dialog } from "../_libs/@radix-ui/react-dialog+[...].mjs";
 //#region node_modules/.nitro/vite/services/ssr/assets/utils-C_uf36nf.js
 function cn(...inputs) {
@@ -331,29 +332,7 @@ function useSettings() {
 	return ctx;
 }
 //#endregion
-//#region node_modules/.nitro/vite/services/ssr/assets/router-ChzNYsRU.js
-var router_ChzNYsRU_exports = /* @__PURE__ */ __exportAll$1({
-	a: () => blip,
-	c: () => __exportAll,
-	createRouter: () => createRouter,
-	getRouter: () => getRouter,
-	i: () => TaltrixButton,
-	n: () => CustomCursor,
-	o: () => restoreMuted,
-	r: () => Modal,
-	s: () => setMuted,
-	t: () => router_exports
-});
-var __defProp = Object.defineProperty;
-var __exportAll = (all, no_symbols) => {
-	let target = {};
-	for (var name in all) __defProp(target, name, {
-		get: all[name],
-		enumerable: true
-	});
-	if (!no_symbols) __defProp(target, Symbol.toStringTag, { value: "Module" });
-	return target;
-};
+//#region node_modules/.nitro/vite/services/ssr/assets/sound-cO-bZAcz.js
 var PRESETS = {
 	type: {
 		freq: 880,
@@ -421,6 +400,30 @@ function blip(kind) {
 		osc.stop(ctx.currentTime + p.dur);
 	} catch {}
 }
+//#endregion
+//#region node_modules/.nitro/vite/services/ssr/assets/router-B_pj-fbL.js
+var router_B_pj_fbL_exports = /* @__PURE__ */ __exportAll$1({
+	a: () => useAuth,
+	c: () => __exportAll,
+	createRouter: () => createRouter,
+	getRouter: () => getRouter,
+	i: () => useNavigationHistory,
+	n: () => CustomCursor,
+	o: () => useNotifications,
+	r: () => Modal,
+	s: () => TaltrixButton,
+	t: () => router_exports
+});
+var __defProp = Object.defineProperty;
+var __exportAll = (all, no_symbols) => {
+	let target = {};
+	for (var name in all) __defProp(target, name, {
+		get: all[name],
+		enumerable: true
+	});
+	if (!no_symbols) __defProp(target, Symbol.toStringTag, { value: "Module" });
+	return target;
+};
 var buttonVariants = cva("relative inline-flex items-center justify-center gap-2 rounded-xl font-medium tracking-tight transition-all duration-300 ease-out disabled:pointer-events-none disabled:opacity-50 select-none", {
 	variants: {
 		variant: {
@@ -459,7 +462,7 @@ var TaltrixButton = (0, import_react.forwardRef)(({ className, variant, size, so
 	...props
 }));
 TaltrixButton.displayName = "TaltrixButton";
-var styles_default = "/assets/styles-CqM0b2gg.css";
+var styles_default = "/assets/styles-D3dMPIpQ.css";
 function reportLovableError(error, context = {}) {
 	if (typeof window === "undefined") return;
 	window.__lovableEvents?.captureException?.(error, {
@@ -540,8 +543,519 @@ function TransitionProvider({ children }) {
 		children
 	});
 }
+var NotificationContext = (0, import_react.createContext)(void 0);
+var SEED_NOTIFICATIONS = [{
+	id: "n_1",
+	type: "info",
+	title: "Welcome to TALTRIX",
+	message: "Explore code visualization with line-by-line execution, memory heap graphs, and interactive stack inspection.",
+	timestamp: "Just now",
+	read: false
+}, {
+	id: "n_2",
+	type: "success",
+	title: "System Online",
+	message: "All AST execution engines (Python 3.11, C++17, JS ES2024) are running at optimal latency.",
+	timestamp: "10m ago",
+	read: false
+}];
+function NotificationProvider({ children }) {
+	const [notifications, setNotifications] = (0, import_react.useState)(SEED_NOTIFICATIONS);
+	const notify = (0, import_react.useCallback)((type, title, message, actionLabel, actionUrl) => {
+		const newItem = {
+			id: `notif_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
+			type,
+			title,
+			message,
+			timestamp: "Just now",
+			read: false,
+			...actionLabel ? { actionLabel } : {},
+			...actionUrl ? { actionUrl } : {}
+		};
+		setNotifications((prev) => [newItem, ...prev]);
+		const toastOptions = { description: message };
+		switch (type) {
+			case "success":
+				toast.success(title, toastOptions);
+				break;
+			case "error":
+				toast.error(title, toastOptions);
+				break;
+			case "warning":
+				toast.warning(title, toastOptions);
+				break;
+			default: toast.info(title, toastOptions);
+		}
+	}, []);
+	const markAsRead = (0, import_react.useCallback)((id) => {
+		setNotifications((prev) => prev.map((n) => n.id === id ? {
+			...n,
+			read: true
+		} : n));
+	}, []);
+	const markAllAsRead = (0, import_react.useCallback)(() => {
+		setNotifications((prev) => prev.map((n) => ({
+			...n,
+			read: true
+		})));
+	}, []);
+	const clearNotification = (0, import_react.useCallback)((id) => {
+		setNotifications((prev) => prev.filter((n) => n.id !== id));
+	}, []);
+	const clearAll = (0, import_react.useCallback)(() => {
+		setNotifications([]);
+	}, []);
+	const unreadCount = notifications.filter((n) => !n.read).length;
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NotificationContext.Provider, {
+		value: {
+			notifications,
+			unreadCount,
+			notify,
+			markAsRead,
+			markAllAsRead,
+			clearNotification,
+			clearAll
+		},
+		children
+	});
+}
+function useNotifications() {
+	const context = (0, import_react.useContext)(NotificationContext);
+	if (!context) throw new Error("useNotifications must be used within a NotificationProvider");
+	return context;
+}
+var STORAGE_KEY_SESSION = "taltrix_auth_session";
+var STORAGE_KEY_USERS = "taltrix_users_db";
+var MOCK_USERS_SEED = [
+	{
+		id: "user_student_1",
+		name: "Alex Rivera",
+		email: "student@college.edu",
+		rollNumber: "21CS042",
+		department: "Computer Science",
+		year: "3rd Year",
+		role: "student",
+		status: "active",
+		avatarUrl: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150&auto=format&fit=crop&q=80",
+		createdAt: "2025-09-01T08:00:00Z",
+		lastActive: (/* @__PURE__ */ new Date()).toISOString(),
+		bio: "Passionate CS student obsessed with algorithm visualization and memory layout.",
+		githubUrl: "https://github.com/alexrivera",
+		preferredTheme: "taltrix-dark",
+		preferredLanguage: "python"
+	},
+	{
+		id: "user_admin_1",
+		name: "Dr. Sarah Jenkins",
+		email: "admin@college.edu",
+		department: "Computer Science",
+		role: "admin",
+		status: "active",
+		avatarUrl: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=150&auto=format&fit=crop&q=80",
+		createdAt: "2025-01-15T09:30:00Z",
+		lastActive: (/* @__PURE__ */ new Date()).toISOString(),
+		bio: "Senior Professor & Department Chair. Taltrix Platform Administrator.",
+		preferredTheme: "taltrix-dark"
+	},
+	{
+		id: "user_student_2",
+		name: "Marcus Chen",
+		email: "marcus.chen@college.edu",
+		rollNumber: "22IT019",
+		department: "Information Technology",
+		year: "2nd Year",
+		role: "student",
+		status: "active",
+		avatarUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&auto=format&fit=crop&q=80",
+		createdAt: "2025-10-12T10:15:00Z",
+		lastActive: "2026-08-06T14:20:00Z"
+	},
+	{
+		id: "user_student_3",
+		name: "Priya Sharma",
+		email: "priya.sharma@college.edu",
+		rollNumber: "21AI007",
+		department: "Artificial Intelligence",
+		year: "3rd Year",
+		role: "student",
+		status: "active",
+		avatarUrl: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&auto=format&fit=crop&q=80",
+		createdAt: "2025-08-20T11:45:00Z",
+		lastActive: "2026-08-07T18:10:00Z"
+	},
+	{
+		id: "user_student_4",
+		name: "David Kim",
+		email: "david.kim@college.edu",
+		rollNumber: "23EC088",
+		department: "Electronics",
+		year: "1st Year",
+		role: "student",
+		status: "inactive",
+		avatarUrl: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150&auto=format&fit=crop&q=80",
+		createdAt: "2026-01-10T16:00:00Z",
+		lastActive: "2026-07-22T09:00:00Z"
+	}
+];
+function getStoredUsers() {
+	if (typeof window === "undefined") return MOCK_USERS_SEED;
+	try {
+		const raw = localStorage.getItem(STORAGE_KEY_USERS);
+		if (!raw) {
+			localStorage.setItem(STORAGE_KEY_USERS, JSON.stringify(MOCK_USERS_SEED));
+			return MOCK_USERS_SEED;
+		}
+		return JSON.parse(raw);
+	} catch (e) {
+		return MOCK_USERS_SEED;
+	}
+}
+function saveStoredUsers(users) {
+	if (typeof window === "undefined") return;
+	localStorage.setItem(STORAGE_KEY_USERS, JSON.stringify(users));
+}
+var AuthService = class AuthService {
+	static async login(credentials) {
+		await new Promise((res) => setTimeout(res, 250));
+		const emailClean = credentials.email.trim().toLowerCase();
+		const users = getStoredUsers();
+		let user = users.find((u) => u.email.toLowerCase() === emailClean);
+		if (!user) if (emailClean === "admin@college.edu") user = MOCK_USERS_SEED[1];
+		else if (emailClean.includes("admin")) user = {
+			id: `user_admin_${Date.now()}`,
+			name: "Admin User",
+			email: emailClean,
+			role: "admin",
+			status: "active",
+			createdAt: (/* @__PURE__ */ new Date()).toISOString(),
+			lastActive: (/* @__PURE__ */ new Date()).toISOString()
+		};
+		else {
+			user = {
+				id: `user_student_${Date.now()}`,
+				name: emailClean.split("@")[0].replace(".", " "),
+				email: emailClean,
+				rollNumber: `21CS${Math.floor(100 + Math.random() * 900)}`,
+				department: "Computer Science",
+				year: "3rd Year",
+				role: "student",
+				status: "active",
+				createdAt: (/* @__PURE__ */ new Date()).toISOString(),
+				lastActive: (/* @__PURE__ */ new Date()).toISOString()
+			};
+			users.push(user);
+			saveStoredUsers(users);
+		}
+		const activeUser = {
+			...user,
+			lastActive: (/* @__PURE__ */ new Date()).toISOString()
+		};
+		const userIndex = users.findIndex((u) => u.id === activeUser.id);
+		if (userIndex !== -1) {
+			users[userIndex] = activeUser;
+			saveStoredUsers(users);
+		}
+		const session = {
+			token: `mock_jwt_token_${Date.now()}_${activeUser.id}`,
+			user: activeUser,
+			rememberMe: !!credentials.rememberMe,
+			expiresAt: new Date(Date.now() + 6048e5).toISOString()
+		};
+		AuthService.saveSession(session);
+		return session;
+	}
+	static async signup(payload) {
+		await new Promise((res) => setTimeout(res, 350));
+		const users = getStoredUsers();
+		const emailClean = payload.email.trim().toLowerCase();
+		if (users.some((u) => u.email.toLowerCase() === emailClean)) throw new Error("An account with this college email already exists.");
+		const newUser = {
+			id: `user_student_${Date.now()}`,
+			name: payload.name.trim(),
+			email: emailClean,
+			rollNumber: payload.rollNumber.trim(),
+			department: payload.department,
+			year: payload.year,
+			role: "student",
+			status: "active",
+			avatarUrl: `https://api.dicebear.com/7.x/bottts/svg?seed=${encodeURIComponent(payload.name)}`,
+			createdAt: (/* @__PURE__ */ new Date()).toISOString(),
+			lastActive: (/* @__PURE__ */ new Date()).toISOString(),
+			bio: `Student at ${payload.department} Department.`
+		};
+		users.push(newUser);
+		saveStoredUsers(users);
+		const session = {
+			token: `mock_jwt_token_${Date.now()}_${newUser.id}`,
+			user: newUser,
+			rememberMe: true,
+			expiresAt: new Date(Date.now() + 6048e5).toISOString()
+		};
+		AuthService.saveSession(session);
+		return session;
+	}
+	static createGuestSession() {
+		const session = {
+			token: "guest_token_preview",
+			user: {
+				id: "guest_user_preview",
+				name: "Guest Scholar",
+				email: "guest@taltrix.edu",
+				role: "guest",
+				status: "active",
+				createdAt: (/* @__PURE__ */ new Date()).toISOString(),
+				lastActive: (/* @__PURE__ */ new Date()).toISOString(),
+				department: "General Engineering"
+			},
+			rememberMe: false,
+			expiresAt: new Date(Date.now() + 864e5).toISOString()
+		};
+		AuthService.saveSession(session);
+		return session;
+	}
+	static async requestPasswordReset(email) {
+		await new Promise((res) => setTimeout(res, 300));
+		if (!email || !email.includes("@")) throw new Error("Please enter a valid college email address.");
+		return true;
+	}
+	static async updateProfile(userId, updates) {
+		await new Promise((res) => setTimeout(res, 200));
+		const users = getStoredUsers();
+		const index = users.findIndex((u) => u.id === userId);
+		if (index === -1) throw new Error("User not found.");
+		const target = users[index];
+		const updated = {
+			id: target.id,
+			name: updates.name ?? target.name,
+			email: updates.email ?? target.email,
+			rollNumber: updates.rollNumber ?? target.rollNumber,
+			department: updates.department ?? target.department,
+			year: updates.year ?? target.year,
+			role: updates.role ?? target.role,
+			avatarUrl: updates.avatarUrl ?? target.avatarUrl,
+			status: updates.status ?? target.status,
+			createdAt: target.createdAt,
+			lastActive: (/* @__PURE__ */ new Date()).toISOString(),
+			bio: updates.bio ?? target.bio,
+			githubUrl: updates.githubUrl ?? target.githubUrl,
+			preferredTheme: updates.preferredTheme ?? target.preferredTheme,
+			preferredLanguage: updates.preferredLanguage ?? target.preferredLanguage
+		};
+		users[index] = updated;
+		saveStoredUsers(users);
+		const currentSession = AuthService.getPersistedSession();
+		if (currentSession && currentSession.user.id === userId) {
+			currentSession.user = updated;
+			AuthService.saveSession(currentSession);
+		}
+		return updated;
+	}
+	static async changePassword(userId, payload) {
+		await new Promise((res) => setTimeout(res, 300));
+		if (payload.newPassword.length < 6) throw new Error("Password must be at least 6 characters.");
+		if (payload.newPassword !== payload.confirmPassword) throw new Error("New password and confirmation do not match.");
+		return true;
+	}
+	static saveSession(session) {
+		if (typeof window === "undefined") return;
+		try {
+			if (session.rememberMe) {
+				localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(session));
+				sessionStorage.removeItem(STORAGE_KEY_SESSION);
+			} else {
+				sessionStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(session));
+				localStorage.removeItem(STORAGE_KEY_SESSION);
+			}
+		} catch (e) {
+			console.error("Failed to save auth session:", e);
+		}
+	}
+	static getPersistedSession() {
+		if (typeof window === "undefined") return null;
+		try {
+			const rawLocal = localStorage.getItem(STORAGE_KEY_SESSION);
+			if (rawLocal) return JSON.parse(rawLocal);
+			const rawSession = sessionStorage.getItem(STORAGE_KEY_SESSION);
+			if (rawSession) return JSON.parse(rawSession);
+		} catch (e) {
+			console.error("Failed to restore session:", e);
+		}
+		return null;
+	}
+	static logout() {
+		if (typeof window === "undefined") return;
+		localStorage.removeItem(STORAGE_KEY_SESSION);
+		sessionStorage.removeItem(STORAGE_KEY_SESSION);
+	}
+};
+var AuthContext = (0, import_react.createContext)(void 0);
+function AuthProvider({ children }) {
+	const [session, setSession] = (0, import_react.useState)(null);
+	const [isLoading, setIsLoading] = (0, import_react.useState)(true);
+	const { notify } = useNotifications();
+	(0, import_react.useEffect)(() => {
+		try {
+			const restored = AuthService.getPersistedSession();
+			if (restored) setSession(restored);
+		} catch (e) {
+			console.error("Failed to restore authentication session:", e);
+		} finally {
+			setIsLoading(false);
+		}
+	}, []);
+	const login = (0, import_react.useCallback)(async (credentials) => {
+		setIsLoading(true);
+		try {
+			const newSession = await AuthService.login(credentials);
+			setSession(newSession);
+			notify("success", "Sign In Successful", `Welcome back, ${newSession.user.name}!`);
+			return newSession;
+		} catch (err) {
+			notify("error", "Authentication Failed", err.message || "Invalid college email or password.");
+			throw err;
+		} finally {
+			setIsLoading(false);
+		}
+	}, [notify]);
+	const signup = (0, import_react.useCallback)(async (payload) => {
+		setIsLoading(true);
+		try {
+			const newSession = await AuthService.signup(payload);
+			setSession(newSession);
+			notify("success", "Account Created", `Welcome to TALTRIX, ${newSession.user.name}!`);
+			return newSession;
+		} catch (err) {
+			notify("error", "Sign Up Failed", err.message || "Could not register account.");
+			throw err;
+		} finally {
+			setIsLoading(false);
+		}
+	}, [notify]);
+	const guestLogin = (0, import_react.useCallback)(() => {
+		const guestSession = AuthService.createGuestSession();
+		setSession(guestSession);
+		notify("info", "Guest Session Active", "You are browsing TALTRIX in Guest Scholar mode.");
+		return guestSession;
+	}, [notify]);
+	const logout = (0, import_react.useCallback)(() => {
+		const userName = session?.user.name;
+		AuthService.logout();
+		setSession(null);
+		notify("info", "Signed Out", userName ? `Goodbye, ${userName}` : "Session ended.");
+	}, [session, notify]);
+	const updateProfile = (0, import_react.useCallback)(async (updates) => {
+		if (!session?.user.id) throw new Error("No authenticated user.");
+		try {
+			const updatedUser = await AuthService.updateProfile(session.user.id, updates);
+			setSession((prev) => prev ? {
+				...prev,
+				user: updatedUser
+			} : null);
+			notify("success", "Profile Updated", "Your profile details have been saved.");
+			return updatedUser;
+		} catch (err) {
+			notify("error", "Update Failed", err.message || "Could not update profile.");
+			throw err;
+		}
+	}, [session, notify]);
+	const changePassword = (0, import_react.useCallback)(async (payload) => {
+		if (!session?.user.id) throw new Error("No authenticated user.");
+		try {
+			await AuthService.changePassword(session.user.id, payload);
+			notify("success", "Password Changed", "Your account security credentials have been updated.");
+			return true;
+		} catch (err) {
+			notify("error", "Password Reset Error", err.message || "Failed to update password.");
+			throw err;
+		}
+	}, [session, notify]);
+	const requestPasswordReset = (0, import_react.useCallback)(async (email) => {
+		try {
+			await AuthService.requestPasswordReset(email);
+			notify("success", "Reset Link Sent", `Password recovery instructions sent to ${email}. Check your inbox.`);
+			return true;
+		} catch (err) {
+			notify("error", "Reset Failed", err.message || "Unable to process reset request.");
+			throw err;
+		}
+	}, [notify]);
+	const user = session?.user || null;
+	const isAuthenticated = !!user;
+	const role = user?.role || "guest";
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AuthContext.Provider, {
+		value: {
+			user,
+			session,
+			isAuthenticated,
+			isLoading,
+			role,
+			login,
+			signup,
+			guestLogin,
+			logout,
+			updateProfile,
+			changePassword,
+			requestPasswordReset
+		},
+		children
+	});
+}
+function useAuth() {
+	const context = (0, import_react.useContext)(AuthContext);
+	if (!context) throw new Error("useAuth must be used within an AuthProvider");
+	return context;
+}
+var NavigationHistoryContext = (0, import_react.createContext)(void 0);
+function NavigationHistoryProvider({ children }) {
+	const location = useLocation();
+	const navigate = useNavigate();
+	const [historyStack, setHistoryStack] = (0, import_react.useState)([]);
+	const [previousPath, setPreviousPath] = (0, import_react.useState)("/");
+	(0, import_react.useEffect)(() => {
+		const current = location.pathname;
+		const fromParam = new URLSearchParams(location.search).get("from");
+		if (fromParam) {
+			setPreviousPath(fromParam);
+			return;
+		}
+		setHistoryStack((prev) => {
+			if (prev.length > 0 && prev[prev.length - 1] === current) return prev;
+			if (current === "/workspace") {
+				const lastNonWorkspace = [...prev].reverse().find((p) => p !== "/workspace");
+				if (lastNonWorkspace) setPreviousPath(lastNonWorkspace);
+				return prev;
+			}
+			const updated = [...prev, current].slice(-10);
+			if (updated.length >= 2) setPreviousPath(updated[updated.length - 2]);
+			return updated;
+		});
+	}, [location.pathname, location.search]);
+	const getBackLabel = () => {
+		if (previousPath.includes("/dashboard")) return "← Return to Dashboard";
+		if (previousPath.includes("/admin")) return "← Return to Admin";
+		if (previousPath === "/" || previousPath === "") return "← Return";
+		return "← Back";
+	};
+	const navigateBack = (customFallBack = "/") => {
+		navigate({ to: previousPath || customFallBack });
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NavigationHistoryContext.Provider, {
+		value: {
+			previousPath,
+			getBackLabel,
+			navigateBack
+		},
+		children
+	});
+}
+function useNavigationHistory() {
+	const context = (0, import_react.useContext)(NavigationHistoryContext);
+	if (!context) throw new Error("useNavigationHistory must be used within NavigationHistoryProvider");
+	return context;
+}
 function CommandPalette() {
 	const { commandPaletteOpen, setCommandPaletteOpen, setSettingsModalOpen, setShortcutsModalOpen, toggleDarkLight, setTheme, setAccentColor } = useSettings();
+	const { isAuthenticated, role, logout } = useAuth();
 	const [query, setQuery] = (0, import_react.useState)("");
 	const navigate = useNavigate();
 	(0, import_react.useEffect)(() => {
@@ -551,7 +1065,7 @@ function CommandPalette() {
 		{
 			id: "nav-workspace",
 			category: "Navigation",
-			title: "Launch Workspace",
+			title: "Open Playground / Workspace",
 			subtitle: "Open interactive code execution visualizer",
 			icon: Play,
 			perform: () => {
@@ -559,6 +1073,39 @@ function CommandPalette() {
 				navigate({ to: "/workspace" });
 			}
 		},
+		{
+			id: "nav-dashboard",
+			category: "Navigation",
+			title: role === "admin" ? "Admin Portal" : "Student Dashboard",
+			subtitle: "Open personal dashboard and metrics",
+			icon: role === "admin" ? ShieldCheck : LayoutDashboard,
+			perform: () => {
+				setCommandPaletteOpen(false);
+				navigate({ to: role === "admin" ? "/admin" : "/dashboard" });
+			}
+		},
+		...isAuthenticated ? [{
+			id: "action-logout",
+			category: "Auth",
+			title: "Sign Out",
+			subtitle: "End current authentication session",
+			icon: LogOut,
+			perform: () => {
+				setCommandPaletteOpen(false);
+				logout();
+				navigate({ to: "/" });
+			}
+		}] : [{
+			id: "action-login",
+			category: "Auth",
+			title: "Sign In",
+			subtitle: "Access college account and saved visualizers",
+			icon: LogIn,
+			perform: () => {
+				setCommandPaletteOpen(false);
+				navigate({ to: "/login" });
+			}
+		}],
 		{
 			id: "action-theme-toggle",
 			category: "Theme",
@@ -617,7 +1164,7 @@ function CommandPalette() {
 		{
 			id: "theme-light",
 			category: "Theme",
-			title: "Theme: Light (Experimental)",
+			title: "Theme: Light",
 			subtitle: "Clean light mode for bright rooms",
 			icon: Palette,
 			perform: () => {
@@ -678,7 +1225,10 @@ function CommandPalette() {
 			}
 		}
 	], [
+		isAuthenticated,
+		logout,
 		navigate,
+		role,
 		setAccentColor,
 		setCommandPaletteOpen,
 		setSettingsModalOpen,
@@ -1757,7 +2307,7 @@ function ErrorComponent({ error, reset }) {
 		})
 	});
 }
-var Route$2 = createRootRouteWithContext()({
+var Route$7 = createRootRouteWithContext()({
 	head: () => ({
 		meta: [
 			{ charSet: "utf-8" },
@@ -1841,14 +2391,20 @@ function RootShell({ children }) {
 	});
 }
 function RootComponent() {
-	const { queryClient } = Route$2.useRouteContext();
+	const { queryClient } = Route$7.useRouteContext();
 	const location = useLocation();
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(QueryClientProvider, {
 		client: queryClient,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SettingsProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ThemeProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TransitionProvider, { children: [
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NotificationProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AuthProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NavigationHistoryProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SettingsProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ThemeProvider, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(TransitionProvider, { children: [
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CustomCursor, {}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Toaster, {
+				position: "top-right",
+				theme: "dark",
+				richColors: true,
+				closeButton: true
+			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AnimatePresence, {
-				mode: "sync",
+				mode: "wait",
 				initial: false,
 				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.div, {
 					initial: { opacity: 0 },
@@ -1865,13 +2421,104 @@ function RootComponent() {
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CommandPalette, {}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShortcutsModal, {}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SettingsModal, {})
-		] }) }) })
+		] }) }) }) }) }) })
 	});
 }
-var $$splitComponentImporter$1 = () => import("./routes-DTMLChXq.mjs").then((n) => n.t);
-var TITLE$1 = "Taltrix | Interactive Code Visualizer";
-var DESCRIPTION$1 = "Taltrix visualizes how programs really execute: line-by-line flow, variables, call stack, memory, heap and an interactive execution timeline.";
-var Route$1 = createFileRoute("/")({
+var $$splitComponentImporter$6 = () => import("./routes-Chrz22sM.mjs").then((n) => n.t);
+var TITLE$6 = "Taltrix | Interactive Code Visualizer";
+var DESCRIPTION$6 = "Taltrix visualizes how programs really execute: line-by-line flow, variables, call stack, memory, heap and an interactive execution timeline.";
+var Route$6 = createFileRoute("/")({
+	head: () => ({ meta: [
+		{ title: TITLE$6 },
+		{
+			name: "description",
+			content: DESCRIPTION$6
+		},
+		{
+			property: "og:title",
+			content: TITLE$6
+		},
+		{
+			property: "og:description",
+			content: DESCRIPTION$6
+		},
+		{
+			property: "og:type",
+			content: "website"
+		},
+		{
+			name: "twitter:card",
+			content: "summary_large_image"
+		}
+	] }),
+	component: lazyRouteComponent($$splitComponentImporter$6, "component")
+});
+var $$splitComponentImporter$5 = () => import("./admin-C7T8ESvp.mjs");
+var TITLE$5 = "Admin Portal | TALTRIX";
+var DESCRIPTION$5 = "TALTRIX Platform Administration & Academic Telemetry";
+var Route$5 = createFileRoute("/admin")({
+	head: () => ({ meta: [{ title: TITLE$5 }, {
+		name: "description",
+		content: DESCRIPTION$5
+	}] }),
+	component: lazyRouteComponent($$splitComponentImporter$5, "component")
+});
+var $$splitComponentImporter$4 = () => import("./dashboard-EvULckWI.mjs");
+var TITLE$4 = "Student Dashboard | TALTRIX";
+var DESCRIPTION$4 = "TALTRIX Student Workspace & Academic Dashboard";
+var Route$4 = createFileRoute("/dashboard")({
+	head: () => ({ meta: [{ title: TITLE$4 }, {
+		name: "description",
+		content: DESCRIPTION$4
+	}] }),
+	component: lazyRouteComponent($$splitComponentImporter$4, "component")
+});
+var $$splitComponentImporter$3 = () => import("./forgot-password-CWXJFOqB.mjs");
+var TITLE$3 = "Forgot Password | TALTRIX";
+var DESCRIPTION$3 = "Request a password reset link for your TALTRIX account.";
+var Route$3 = createFileRoute("/forgot-password")({
+	head: () => ({ meta: [
+		{ title: TITLE$3 },
+		{
+			name: "description",
+			content: DESCRIPTION$3
+		},
+		{
+			property: "og:title",
+			content: TITLE$3
+		}
+	] }),
+	component: lazyRouteComponent($$splitComponentImporter$3, "component")
+});
+var $$splitComponentImporter$2 = () => import("./login-lcovygEv.mjs");
+var TITLE$2 = "Sign In | TALTRIX Code Execution Visualizer";
+var DESCRIPTION$2 = "Sign in with your college email to access your code execution visualizer, saved programs, and learning progress.";
+var Route$2 = createFileRoute("/login")({
+	head: () => ({ meta: [
+		{ title: TITLE$2 },
+		{
+			name: "description",
+			content: DESCRIPTION$2
+		},
+		{
+			property: "og:title",
+			content: TITLE$2
+		},
+		{
+			property: "og:description",
+			content: DESCRIPTION$2
+		},
+		{
+			property: "og:type",
+			content: "website"
+		}
+	] }),
+	component: lazyRouteComponent($$splitComponentImporter$2, "component")
+});
+var $$splitComponentImporter$1 = () => import("./signup-DN1F5NkO.mjs");
+var TITLE$1 = "Create Account | TALTRIX";
+var DESCRIPTION$1 = "Create your student account to visualize code execution, analyze memory call stacks, and save programs.";
+var Route$1 = createFileRoute("/signup")({
 	head: () => ({ meta: [
 		{ title: TITLE$1 },
 		{
@@ -1889,15 +2536,11 @@ var Route$1 = createFileRoute("/")({
 		{
 			property: "og:type",
 			content: "website"
-		},
-		{
-			name: "twitter:card",
-			content: "summary_large_image"
 		}
 	] }),
 	component: lazyRouteComponent($$splitComponentImporter$1, "component")
 });
-var $$splitComponentImporter = () => import("./workspace-DGPtES07.mjs");
+var $$splitComponentImporter = () => import("./workspace-BXgArBDf.mjs");
 var TITLE = "Taltrix Playground | Interactive Code Visualizer";
 var DESCRIPTION = "The Taltrix workspace: Monaco editor, animated variables, call stack, memory graph, terminal and an execution timeline in one professional IDE layout.";
 var Route = createFileRoute("/workspace")({
@@ -1927,18 +2570,43 @@ var Route = createFileRoute("/workspace")({
 	component: lazyRouteComponent($$splitComponentImporter, "component")
 });
 var rootRouteChildren = {
-	IndexRoute: Route$1.update({
+	IndexRoute: Route$6.update({
 		id: "/",
 		path: "/",
-		getParentRoute: () => Route$2
+		getParentRoute: () => Route$7
+	}),
+	AdminRoute: Route$5.update({
+		id: "/admin",
+		path: "/admin",
+		getParentRoute: () => Route$7
+	}),
+	DashboardRoute: Route$4.update({
+		id: "/dashboard",
+		path: "/dashboard",
+		getParentRoute: () => Route$7
+	}),
+	ForgotPasswordRoute: Route$3.update({
+		id: "/forgot-password",
+		path: "/forgot-password",
+		getParentRoute: () => Route$7
+	}),
+	LoginRoute: Route$2.update({
+		id: "/login",
+		path: "/login",
+		getParentRoute: () => Route$7
+	}),
+	SignupRoute: Route$1.update({
+		id: "/signup",
+		path: "/signup",
+		getParentRoute: () => Route$7
 	}),
 	WorkspaceRoute: Route.update({
 		id: "/workspace",
 		path: "/workspace",
-		getParentRoute: () => Route$2
+		getParentRoute: () => Route$7
 	})
 };
-var routeTree = Route$2._addFileChildren(rootRouteChildren)._addFileTypes();
+var routeTree = Route$7._addFileChildren(rootRouteChildren)._addFileTypes();
 var router_exports = /* @__PURE__ */ __exportAll({
 	createRouter: () => createRouter,
 	getRouter: () => getRouter
@@ -1954,4 +2622,4 @@ function createRouter() {
 }
 var getRouter = createRouter;
 //#endregion
-export { blip as a, setMuted as c, __exportAll as i, useSettings as l, Modal as n, restoreMuted as o, TaltrixButton as r, router_ChzNYsRU_exports as s, CustomCursor as t, cn as u };
+export { router_B_pj_fbL_exports as a, useNotifications as c, setMuted as d, useSettings as f, __exportAll as i, blip as l, Modal as n, useAuth as o, cn as p, TaltrixButton as r, useNavigationHistory as s, CustomCursor as t, restoreMuted as u };
